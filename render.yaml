@@ -1,0 +1,17 @@
+# PetStore AI - Render Blueprint
+# One-click deploy: connect GitHub repo to Render
+services:
+  - type: web
+    name: petstore-ai
+    env: node
+    region: oregon
+    buildCommand: cd frontend && npm install && npm run build && cd ../backend && npm install
+    startCommand: cd backend && NODE_ENV=production node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: DOMAIN
+        value: www.getpackedout.com
